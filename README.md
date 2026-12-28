@@ -52,6 +52,78 @@ before storing the result.
 This protects the integrity of the student's academic
 record.
 
+
+# Question 2: Inheritance – Campus Shop Products
+
+## Description
+
+This project demonstrates inheritance in PHP.
+
+Product is the parent class, while FoodItem and
+ElectronicItem inherit its properties and methods.
+
+SmartPhone extends ElectronicItem and therefore
+inherits from Product indirectly.
+
+## How to Run
+
+php index.php
+
+## Why SmartPhone Can Use $this->name but Not $this->sku
+
+The name property is protected, meaning it can be
+accessed inside the class and its child classes.
+
+The sku property is private, meaning it can only
+be accessed directly inside the Product class.
+
+Therefore, SmartPhone can access name but cannot
+directly access sku.
+
+It can access the SKU through the public getSku()
+method inherited from Product.
+
+## Attempting to Override getSku()
+
+Example:
+
+class FoodItem extends Product
+{
+    public function getSku(): string
+    {
+        return "NEW-SKU";
+    }
+}
+
+## Compiler Error
+
+PHP Fatal error:
+
+Cannot override final method Product::getSku()
+
+## Explanation
+
+The getSku() method was declared final in Product.
+
+A final method cannot be overridden by child classes.
+
+This ensures that subclasses use the original
+implementation of getSku().
+
+## Inheritance Relationship
+
+Product
+  |
+  |-- FoodItem
+  |
+  |-- ElectronicItem
+          |
+          |-- SmartPhone
+
+SmartPhone is indirectly a Product because it
+inherits from ElectronicItem, which inherits
+from Product.
+
 # AI Usage
 
 I only used AI to explain concepts and give unrelated examples, I also used it to explain the errors in my code and give hints on how to correct them.
