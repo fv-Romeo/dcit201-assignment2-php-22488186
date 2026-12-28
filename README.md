@@ -124,6 +124,65 @@ SmartPhone is indirectly a Product because it
 inherits from ElectronicItem, which inherits
 from Product.
 
+
+# Question 3: Polymorphism – Checkout Payment Methods
+
+## Description
+
+This project demonstrates polymorphism using a
+PaymentMethod interface.
+
+It supports Mobile Money, Card Payment,
+Cash Payment and Bank Transfer.
+
+## How to Run
+
+php index.php
+
+## How checkout() Works
+
+The checkout() function accepts any object that
+implements the PaymentMethod interface.
+
+Each payment class provides its own implementation
+of getName() and getFee().
+
+Therefore, checkout() produces different results
+depending on the payment object passed to it.
+
+The checkout() function itself does not need to
+change because it relies on the common interface.
+
+## Supporting a New Payment Method
+
+To support a new payment method, such as a gift
+voucher, I would create a GiftVoucher class that
+implements PaymentMethod.
+
+The class would implement getName() and getFee().
+
+I would not need to modify the checkout() function
+because it already accepts any object implementing
+PaymentMethod.
+
+This demonstrates polymorphism and makes the
+system easier to extend.
+
+CAMPUS SHOP CHECKOUT
+--------------------
+Amount: GHS 200.00 | Method: Mobile Money (MTN) | Fee: GHS 2.00 | Total: GHS 202.00
+
+Amount: GHS 200.00 | Method: Card Payment (**** 3456) | Fee: GHS 5.00 | Total: GHS 205.00
+
+Amount: GHS 200.00 | Method: Cash Payment | Fee: GHS 0.00 | Total: GHS 200.00
+
+Amount: GHS 200.00 | Method: Bank Transfer (GCB Bank) | Fee: GHS 3.50 | Total: GHS 203.50
+
+TOTAL FEES: GHS 10.50
+
+TESTING INVALID MOBILE MONEY NUMBER
+Error: Phone number must contain 10 digits starting with 0.
+
 # AI Usage
 
 I only used AI to explain concepts and give unrelated examples, I also used it to explain the errors in my code and give hints on how to correct them.
