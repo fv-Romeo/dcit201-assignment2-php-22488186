@@ -5,6 +5,26 @@
 # Link to repository
 https://github.com/fv-Romeo/dcit201-assignment2-php-22488186/
 
+# How to Run each question
+
+Question 1
+cd q1-encapsulation
+php index.php
+
+
+Question 2
+cd ../q2-inheritance
+php index.php
+
+
+Question 3
+cd ../q3-polymorphism
+php index.php
+
+
+Question 4
+cd ../q4-abstraction
+php index.php
 
 # Question 1: Encapsulation – Student Academic Record
 
@@ -182,6 +202,105 @@ TOTAL FEES: GHS 10.50
 
 TESTING INVALID MOBILE MONEY NUMBER
 Error: Phone number must contain 10 digits starting with 0.
+
+
+# Question 4: Abstraction – Report Exporters
+
+## Description
+
+This project demonstrates abstraction in PHP using
+interfaces, abstract classes and traits.
+
+The system exports student scores into CSV and
+Markdown formats.
+
+## How to Run
+
+php index.php
+
+## Why export() is Final
+
+The export() method is final to ensure that all
+exporters follow the same process.
+
+It builds the header, processes every row and
+generates the footer.
+
+Child classes should not change this process.
+
+## Why formatHeader() and formatRow() Are Abstract
+
+Different file formats require different formatting.
+
+CSV uses commas to separate values, while Markdown
+uses tables with headings and separators.
+
+Therefore, these methods are abstract so that each
+exporter can provide its own implementation.
+
+## Roles of the Interface, Abstract Class and Trait
+
+### Interface (Exportable)
+
+Defines the methods that every exporter must provide:
+export() and getFileExtension().
+
+### Abstract Class (ReportExporter)
+
+Provides the common export process and shared
+properties such as the title and date.
+
+It also defines the abstract formatting methods.
+
+### Trait (Timestampable)
+
+Provides the reusable stamp() method for adding
+generation dates to reports.
+
+## Conclusion
+
+The interface defines what an exporter must do.
+
+The abstract class provides the common structure
+and process.
+
+The trait provides reusable functionality.
+
+CsvExporter and MarkdownExporter implement their
+own formatting while sharing the same export process.
+
+Output
+
+STUDENT SCORES REPORT
+---------------------
+
+CSV REPORT
+----------
+Student ID,Name,Course,Score
+"12345678","Romeo","DCIT 201","85"
+"23456789","John","DCIT 202","72"
+"34567890","Mary","DCIT 203","91"
+Total Records: 3
+Generated on 2026-12-28
+
+MARKDOWN REPORT
+---------------
+# Student Scores Report
+
+| Student ID | Name | Course | Score |
+| --- | --- | --- | --- |
+| 12345678 | Romeo | DCIT 201 | 85 |
+| 23456789 | John | DCIT 202 | 72 |
+| 34567890 | Mary | DCIT 203 | 91 |
+Total Records: 3
+Generated on 2026-12-28
+
+SAVING REPORTS
+CSV saved to: .../output/student_scores.csv
+Markdown saved to: .../output/student_scores.md
+
+TESTING ABSTRACT CLASS
+Error: Cannot instantiate abstract class ReportExporter
 
 # AI Usage
 
